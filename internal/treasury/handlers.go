@@ -44,7 +44,7 @@ func ListMunicipalities(w http.ResponseWriter, r *http.Request) {
 		FiscalYear     int       `gorm:"column:fiscal_year"`
 		DatasetType    string    `gorm:"column:dataset_type"`
 	}
-	if err := db.DB.Model(&Budget{}).Select("municipality_id, fiscal_year, dataset_type").Find(&budgetSummaries).Error; err != nil {
+	if err := db.DB.Model(&Budget{}).Select("municipality_id, fiscal_year, dataset_type").Where("total_budget > 0").Find(&budgetSummaries).Error; err != nil {
 		http.Error(w, "Failed to fetch budget summaries: "+err.Error(), http.StatusInternalServerError)
 		return
 	}
