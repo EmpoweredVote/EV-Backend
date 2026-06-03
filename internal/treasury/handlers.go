@@ -26,6 +26,7 @@ type MunicipalityResponse struct {
 	State             string           `json:"state"`
 	EntityType        string           `json:"entity_type"`
 	Population        int              `json:"population"`
+	CountyID          *uuid.UUID       `json:"county_id,omitempty"`
 	HeroImageURL      *string          `json:"hero_image_url,omitempty"`
 	AvailableDatasets []DatasetSummary `json:"available_datasets"`
 }
@@ -71,6 +72,7 @@ func ListMunicipalities(w http.ResponseWriter, r *http.Request) {
 			State:             m.State,
 			EntityType:        m.EntityType,
 			Population:        m.Population,
+			CountyID:          m.CountyID,
 			HeroImageURL:      m.HeroImageURL,
 			AvailableDatasets: datasets,
 		})

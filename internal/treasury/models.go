@@ -9,14 +9,15 @@ import (
 
 // Municipality represents a city, county, or township with budget data
 type Municipality struct {
-	ID         uuid.UUID `gorm:"type:uuid;primaryKey;default:uuid_generate_v4()" json:"id"`
-	Name       string    `gorm:"not null" json:"name"`
-	State      string    `gorm:"not null" json:"state"`
-	EntityType string    `gorm:"not null;default:'city'" json:"entity_type"` // city, county, township
-	Population   int     `json:"population"`
-	HeroImageURL *string `json:"hero_image_url,omitempty"`
-	CreatedAt  time.Time `json:"created_at"`
-	UpdatedAt  time.Time `json:"updated_at"`
+	ID         uuid.UUID  `gorm:"type:uuid;primaryKey;default:uuid_generate_v4()" json:"id"`
+	Name       string     `gorm:"not null" json:"name"`
+	State      string     `gorm:"not null" json:"state"`
+	EntityType string     `gorm:"not null;default:'city'" json:"entity_type"` // city, county, township
+	Population   int      `json:"population"`
+	CountyID   *uuid.UUID `gorm:"type:uuid" json:"county_id,omitempty"`
+	HeroImageURL *string  `json:"hero_image_url,omitempty"`
+	CreatedAt  time.Time  `json:"created_at"`
+	UpdatedAt  time.Time  `json:"updated_at"`
 
 	Budgets []Budget `gorm:"foreignKey:MunicipalityID" json:"budgets,omitempty"`
 }
